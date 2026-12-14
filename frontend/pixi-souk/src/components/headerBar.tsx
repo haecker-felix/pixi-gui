@@ -63,7 +63,7 @@ export function HeaderBar() {
         )}
       </div>
       <div className="flex flex-1 justify-end">
-        <AppMenu />
+        <AppMenu documentationUrl="https://pixi.prefix.dev/latest/global_tools/introduction/" />
       </div>
     </div>
   );
