@@ -41,7 +41,13 @@ function WorkspaceComponent() {
       <Header
         title={workspace.name}
         subtitle={workspace.description ?? undefined}
-        suffix={<AppMenu showChangeWorkspace showNewWindow />}
+        suffix={
+          <AppMenu
+            documentationUrl="https://pixi.prefix.dev/"
+            showChangeWorkspace
+            showNewWindow
+          />
+        }
       />
 
       <Tabs value={tab} onValueChange={updateTab}>

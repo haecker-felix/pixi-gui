@@ -25,13 +25,13 @@ import { getAppName } from "#lib/version";
 interface AppMenuProps {
   showChangeWorkspace?: boolean;
   showNewWindow?: boolean;
-  documentationUrl?: string;
+  documentationUrl: string;
 }
 
 export function AppMenu({
   showChangeWorkspace = false,
   showNewWindow = false,
-  documentationUrl = "https://pixi.prefix.dev/",
+  documentationUrl,
 }: AppMenuProps) {
   const [isAboutDialogOpen, setIsAboutDialogOpen] = useState(false);
   const [appName, setAppName] = useState<string>("");
