@@ -1,6 +1,6 @@
 use log::error;
 use std::os::windows::process::CommandExt;
-use windows_sys::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS};
+use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 
 /// Relaunch the app as a detached process so the terminal is not blocked.
 ///
@@ -21,9 +21,8 @@ pub fn relaunch_detached(workspace: Option<&str>) -> bool {
         command.arg(path);
     }
 
-    // Detach the new process from the terminal
     command
-        .creation_flags(CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS)
+        .creation_flags(CREATE_NO_WINDOW)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null());
